@@ -98,9 +98,9 @@ yesBtn.addEventListener("click", () => {
 
 
 // TIME LOCK FEB 14
-//const unlockDate = new Date("2026-02-14T12:00:00").getTime();
+const unlockDate = new Date("2026-02-14T12:00:00").getTime();
 
-const unlockDate = new Date(Date.now() + 5000).getTime();//test
+//const unlockDate = new Date(Date.now() + 5000).getTime();//test
 
 const lock = document.getElementById("lock-container");
 const content = document.getElementById("content");
