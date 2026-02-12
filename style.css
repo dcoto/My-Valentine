@@ -1,0 +1,328 @@
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+     background-image: url("heart-bg.jpg");
+    font-family: 'Pixelify Sans', sans-serif;
+    color: #6B1F3A;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(255,255,255,0.12);
+    pointer-events: none;
+}
+
+
+#lock-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-image: url("heart-bg.jpg");
+  gap: 20px;
+  z-index: 9999;
+}
+
+#lock-container h2 {
+  font-size: 30px;
+}
+
+
+#countdown {
+  font-size: 28px;
+}
+
+#content {
+  display: none;
+}
+
+
+#lock-container {
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+#lock-container.unlocking {
+  opacity: 0;
+  filter: blur(4px);
+}
+
+
+
+
+
+
+
+/* Envelope Screen */
+#envelope-container {
+    text-align: center;
+    cursor:pointer;
+}
+
+@keyframes pulse {
+    0% {
+        transform:scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+#envelope{
+    width: 200px;
+    animation: pulse 1.5s infinite;
+    cursor: pointer;
+    opacity: 0.9;
+}
+
+#letter-container{
+    display: none;
+    position:fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-window{
+    width: 90vw;
+    max-width: 800px;
+    aspect-ratio: 3/2;
+    padding: 20px 20px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 12px;
+    gap: 1px;
+    padding-top: 180px;
+
+    transform: scale(1.2);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.letter-window.open {
+    transform: scale(1);
+    opacity: 1;
+}
+
+h1 {
+    font-size: 30px;
+    margin-top:0;
+}
+
+p {
+    font-size: 36px;
+}
+
+/* Cat */
+
+.cat {
+    width: 250px;
+    margin: 10px 0;
+    transition: width 0.4s ease;
+}
+
+.letter-window.final .cat {
+    width: 230px;
+}
+
+/* buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+    margin-top: 30px;
+}
+
+.no-wrapper{
+    position:relative;
+}
+
+.btn {
+    width: 120px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.yes-btn,
+.no-btn {
+width: 120px;
+height: auto;
+display: inline-block;
+}
+
+.yes-btn {
+    position: relative;
+    z-index: 2;
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+}
+
+.no-btn {
+    z-index: 1;
+    position: relative;
+    transition: transform 0.15s ease;
+    cursor: default;
+}
+
+.final-text{
+    font-size: 22px;
+    line-height: 1.4;
+    text-align: center;
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: rgba(255,240,240,0.5);
+    border-radius: 12px;
+}
+
+
+.title {
+  line-height: 1.4;
+  text-align: center;
+}
+
+
+@media (max-width: 430px) and (pointer: coarse) {
+
+  body {
+    min-height: 100dvh;
+  }
+
+
+  h1 {
+    font-size: 18px;
+    margin-bottom: 4px;
+    margin-top: 6px;
+  }
+
+  p {
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 6px 0;
+  }
+
+  #lock-container h2 {
+    font-size: 20px;
+  }
+
+  #countdown {
+    font-size: 18px;
+  }
+
+  #envelope {
+    width: 130px;
+  }
+
+  .letter-window {
+    width: 94vw;
+    aspect-ratio: 3 / 4; /*for iPhone */
+    padding-top: 110px;
+    background-size: contain;
+    transform: scale(1);
+  }
+
+  .cat {
+    width: 140px;
+    margin: 4px 0;
+    margin-bottom: 20px;
+  }
+
+  .letter-window.final .cat {
+    width: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* centra vertical */
+    align-items: center;     /* centra horizontal */  
+  }
+
+  .buttons {
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+
+  .btn,
+  .yes-btn,
+  .no-btn {
+    width: 80px;
+  }
+
+  .final-text {
+    font-size: 15px;
+    padding: 6px 10px;
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 430px) and (pointer: coarse) {
+
+  .letter-window {
+    width: 92vw;
+    aspect-ratio: 1 / 1.25; /* forma tipo ventana vertical */
+    padding-top: 95px;     /* baja el texto dentro del marco */
+    padding-left: 18px;
+    padding-right: 18px;
+    padding-bottom: 20px;
+
+    background-size: contain;
+    background-position: center;
+    transform: scale(1);
+  }
+}
+
+
+#letter-container {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+
+#letter-title {
+    transform: translateY(0);
+    transition:
+      opacity 2.2s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 2.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+@keyframes subtle-zoom {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+.cat {
+    border-radius: 12px; /* bordes suavizados */
+    overflow: hidden; /* evita que se salga del borde */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+
+
+
